@@ -1,0 +1,53 @@
+<section class="page">
+  <header class="page__header">
+    <div>
+      <p class="eyebrow">Lazy-loaded feature · REST + Interceptor demo</p>
+      <h1>Customer Directory</h1>
+      <p class="subtitle">
+        This view is delivered via a lazy-loaded route, fetches remote data through
+        <code>HttpClient</code>, and logs every request using the custom interceptor.
+      </p>
+    </div>
+  </header>
+
+  <div class="card">
+    @if (loading()) {
+      <p class="status">Loading users...</p>
+    } @else if (error()) {
+      <p class="status status--error">{{ error() }}</p>
+    } @else {
+      <section class="table-wrapper" aria-label="Customer table">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">#</th>
+              <th scope="col">Name</th>
+              <th scope="col">Username</th>
+              <th scope="col">Company</th>
+              <th scope="col">Email</th>
+              <th scope="col">Phone</th>
+              <th scope="col">City</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (user of users(); track user.id) {
+              <tr>
+                <td data-label="ID">{{ user.id }}</td>
+                <td data-label="Name">
+                  <span class="user__name">{{ user.name }}</span>
+                  <span class="user__email">{{ user.email }}</span>
+                </td>
+                <td data-label="Username">{{ user.username }}</td>
+                <td data-label="Company">{{ user.company.name }}</td>
+                <td data-label="Email">{{ user.email }}</td>
+                <td data-label="Phone">{{ user.phone }}</td>
+                <td data-label="City">{{ user.address.city }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </section>
+    }
+  </div>
+</section>
+

@@ -1,0 +1,19 @@
+<div class="shell">
+  <header class="shell__header">
+    <div>
+      <p class="app-pill">Angular Activity</p>
+      <h1>HTTP Interceptor · Lazy Loading · REST Table</h1>
+      <p>
+        This mini dashboard highlights the requested Angular concepts. Use the navigation to load
+        the feature module on demand and inspect the network tab to see the interceptor in action.
+      </p>
+    </div>
+    <nav class="shell__nav">
+      <a routerLink="/users" routerLinkActive="active" ariaCurrentWhenActive="page">Users</a>
+    </nav>
+  </header>
+
+  <main class="shell__content">
+    <router-outlet />
+  </main>
+</div>
